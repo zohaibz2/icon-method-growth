@@ -9,12 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--or:#FF5A1F;--ink:#141414;--mute:#5E5852;--bg:#FAF6F1;--alt:#F2ECE5;--line:#E2D9CF;--dark:#0E0E0E}
+:root{color-scheme:light;--or:#FF5A1F;--ink:#141414;--mute:#5E5852;--bg:#FAF6F1;--alt:#F2ECE5;--line:#D2C6B9;--dark:#0E0E0E}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.015em}
-h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;max-width:18ch}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;max-width:22ch;text-wrap:balance}
+h1,.lead,.item p{text-wrap:pretty}
 h3{font-size:22px;font-weight:700;letter-spacing:-.005em}
 p{margin:0}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
@@ -22,12 +23,12 @@ section{padding:clamp(88px,11vw,150px) 0}
 .kick{color:var(--or);font-weight:600;font-size:16px;margin-bottom:18px}
 .lead{font-size:20px;color:var(--mute);max-width:56ch;margin-top:22px}
 .head{margin-bottom:clamp(48px,6vw,72px)}
-.dk{background:var(--dark);color:#F4EFE9;--mute:#ABA39B;--line:#2A2A2A}
+.dk{background:var(--dark);color:#F4EFE9;--mute:#ABA39B;--line:#3A3A3A}
 .al{background:var(--alt)}
 .items{display:grid;gap:clamp(36px,4vw,56px) clamp(28px,4vw,56px)}
 .item{border-top:2px solid var(--line);padding-top:22px}
 .item b{display:block;font-size:15px;font-weight:600;color:var(--or);margin-bottom:10px}
-.item p{color:var(--mute);margin-top:10px;max-width:38ch}
+.item p{color:var(--mute);margin-top:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -53,7 +54,7 @@ nav a:hover{color:#fff}
 .reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .reel video{width:100%;aspect-ratio:9/16;display:block;border-radius:18px;background:#1c1c1c;object-fit:cover;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .reel p{margin-top:14px;font-weight:600;font-size:15px;color:#E9E3DC}
-.reel p span{color:#8E867E;font-weight:400}
+.reel p span{display:block;color:#8E867E;font-weight:400;margin-top:2px}
 .note{margin-top:28px;font-size:15px;color:#8E867E}
 @media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -28px;padding:0 28px 8px;scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reel{flex:0 0 72%;scroll-snap-align:center}.note::before{content:'Swipe for all three. '}}
@@ -66,20 +67,20 @@ nav a:hover{color:#fff}
 </div>
 <div id="clips">
 <div class="reels">
-<div class="reel"><video src="clips/three-seconds.mp4" poster="stills/three-seconds.jpg" controls playsinline preload="metadata"></video><p>Three seconds <span>· 35s</span></p></div>
-<div class="reel"><video src="clips/resume-vs-brochure.mp4" poster="stills/resume-vs-brochure.jpg" controls playsinline preload="metadata"></video><p>Resume vs brochure <span>· 28s</span></p></div>
-<div class="reel"><video src="clips/two-jars.mp4" poster="stills/two-jars.jpg" controls playsinline preload="metadata"></video><p>The two jars <span>· 41s</span></p></div>
+<div class="reel"><video src="clips/three-seconds.mp4" poster="stills/three-seconds.jpg" controls playsinline preload="metadata"></video><p>Three seconds <span>35 seconds</span></p></div>
+<div class="reel"><video src="clips/resume-vs-brochure.mp4" poster="stills/resume-vs-brochure.jpg" controls playsinline preload="metadata"></video><p>Resume vs brochure <span>28 seconds</span></p></div>
+<div class="reel"><video src="clips/two-jars.mp4" poster="stills/two-jars.jpg" controls playsinline preload="metadata"></video><p>The two jars <span>41 seconds</span></p></div>
 </div>
 <p class="note">Motion-designed, captioned and timed to your voice. Yours to keep, whatever you decide.</p>
 </div>
 </div></header>
 
 <style>
-.rule{text-align:center}
+.rule{text-align:left}
 .rule .big{font-size:clamp(60px,15vw,200px);font-weight:800;color:var(--or);line-height:.9;letter-spacing:-.04em}
-.rule h2{margin:28px auto 0;max-width:20ch}
-.rule .lead{margin:28px auto 0}
-.gap{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(40px,8vw,120px);margin-top:clamp(56px,7vw,88px)}
+.rule h2{margin:28px 0 0;max-width:24ch}
+.rule .lead{margin:28px 0 0}
+.gap{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:clamp(40px,8vw,120px);margin-top:clamp(56px,7vw,88px)}
 .gap strong{display:block;font-size:clamp(36px,4vw,48px);font-weight:800;line-height:1}
 .gap span{display:block;margin-top:10px;color:var(--mute);font-size:16px}
 </style>
@@ -149,7 +150,7 @@ nav a:hover{color:#fff}
 </div>
 <div class="items plat">
 <div class="item"><b>LinkedIn</b><h3>Get chosen</h3><p>Where decision-makers and senior leaders are. Builds your authority and fills your Executive waitlist.</p></div>
-<div class="item"><b>Instagram · TikTok · YouTube Shorts</b><h3>Get found</h3><p>Where far more professionals scroll every day for career advice. Builds reach for ICON IQ, the Studio and your Accelerator.</p></div>
+<div class="item"><b>Instagram, TikTok and YouTube Shorts</b><h3>Get found</h3><p>Where far more professionals scroll every day for career advice. Builds reach for ICON IQ, the Studio and your Accelerator.</p></div>
 </div>
 </div></section>
 
